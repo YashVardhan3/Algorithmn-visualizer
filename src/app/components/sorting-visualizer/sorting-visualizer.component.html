@@ -1,0 +1,105 @@
+<div class="sorting-visualizer">
+  <div class="controls-panel">
+    <div class="control-group">
+      <label>Array Size:</label>
+      <input
+        type="range"
+        min="10"
+        max="100"
+        [(ngModel)]="arraySize"
+        (change)="generateNewArray()"
+        class="slider">
+      <span class="value">{{arraySize}}</span>
+    </div>
+
+    <div class="control-group">
+      <label>Speed:</label>
+      <input
+        type="range"
+        min="1"
+        max="10"
+        [(ngModel)]="speed"
+        class="slider">
+      <span class="value">{{speed}}</span>
+    </div>
+
+    <div class="action-buttons">
+      <button
+        (click)="generateNewArray()"
+        [disabled]="isPlaying"
+        class="btn btn-secondary">
+        🔄 Generate New Array
+      </button>
+
+      <button
+        (click)="startSorting()"
+        [disabled]="isPlaying"
+        class="btn btn-primary">
+        ▶️ Start Sorting
+      </button>
+
+      <button
+        (click)="pauseSorting()"
+        [disabled]="!isPlaying"
+        class="btn btn-warning">
+        ⏸️ Pause
+      </button>
+
+      <button
+        (click)="resetArray()"
+        class="btn btn-danger">
+        🔄 Reset
+      </button>
+    </div>
+  </div>
+
+  <div class="visualization-area">
+    <div class="array-container" #arrayContainer>
+      <div
+        *ngFor="let item of array; trackBy: trackByIndex; let i = index"
+        class="array-bar"
+        [style.height.px]="item.value * 4"
+        [style.background]="getBarColor(item.state)"
+        [attr.data-index]="i">
+        <span class="bar-value">{{item.value}}</span>
+      </div>
+    </div>
+
+    <div class="stats-panel">
+      <div class="stat">
+        <span class="label">Comparisons:</span>
+        <span class="value">{{stats.comparisons}}</span>
+      </div>
+      <div class="stat">
+        <span class="label">Swaps:</span>
+        <span class="value">{{stats.swaps}}</span>
+      </div>
+      <div class="stat">
+        <span class="label">Time:</span>
+        <span class="value">{{stats.timeElapsed}}ms</span>
+      </div>
+      <div class="stat">
+        <span class="label">Status:</span>
+        <span class="value" [class]="getStatusClass()">{{status}}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="algorithm-info" *ngIf="algorithm">
+    <h3>{{getAlgorithmName()}}</h3>
+    <div class="complexity-info">
+      <div class="complexity-item">
+        <span class="label">Time Complexity:</span>
+        <span class="value">{{getTimeComplexity()}}</span>
+      </div>
+      <div class="complexity-item">
+        <span class="label">Space Complexity:</span>
+        <span class="value">{{getSpaceComplexity()}}</span>
+      </div>
+      <div class="complexity-item">
+        <span class="label">Stability:</span>
+        <span class="value">{{getStability()}}</span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,69 @@
+<div class="code-display" *ngIf="algorithmId">
+  <div class="code-header">
+    <h3>📝 Java Implementation</h3>
+    <div class="header-actions">
+      <button
+        (click)="copyCode()"
+        class="copy-btn"
+        [class.copied]="copied">
+        <span *ngIf="!copied">📋 Copy Code</span>
+        <span *ngIf="copied">✅ Copied!</span>
+      </button>
+      <button
+        (click)="toggleExpanded()"
+        class="expand-btn">
+        <span *ngIf="!expanded">🔍 Show Details</span>
+        <span *ngIf="expanded">📝 Hide Details</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="code-content" [class.expanded]="expanded">
+    <div class="code-block">
+  <ngx-monaco-editor [options]="editorOptions" [(ngModel)]="code" style="height:350px;width:100%"></ngx-monaco-editor>
+    </div>
+
+    <div class="algorithm-details" *ngIf="expanded">
+      <div class="detail-section">
+        <h4>🔍 How it works:</h4>
+        <p [innerHTML]="getAlgorithmDescription()"></p>
+      </div>
+
+      <div class="detail-section">
+        <h4>⚡ Performance:</h4>
+        <div class="performance-grid">
+          <div class="performance-item">
+            <span class="label">Best Case:</span>
+            <span class="value">{{getBestCase()}}</span>
+          </div>
+          <div class="performance-item">
+            <span class="label">Average Case:</span>
+            <span class="value">{{getAverageCase()}}</span>
+          </div>
+          <div class="performance-item">
+            <span class="label">Worst Case:</span>
+            <span class="value">{{getWorstCase()}}</span>
+          </div>
+          <div class="performance-item">
+            <span class="label">Space Complexity:</span>
+            <span class="value">{{getSpaceComplexity()}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4>💡 Key Points:</h4>
+        <ul class="key-points">
+          <li *ngFor="let point of getKeyPoints()">{{point}}</li>
+        </ul>
+      </div>
+
+      <div class="detail-section" *ngIf="getUseCases().length > 0">
+        <h4>🎯 Use Cases:</h4>
+        <ul class="use-cases">
+          <li *ngFor="let useCase of getUseCases()">{{useCase}}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

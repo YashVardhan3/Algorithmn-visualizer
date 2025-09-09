@@ -1,0 +1,107 @@
+<div class="app-container">
+  <header class="app-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <h1>🔥 Algorithm Visualizer</h1>
+        <p class="tagline">Interactive Data Structure & Algorithm Visualization</p>
+      </div>
+      <div class="stats-section">
+        <div class="stat-item">
+          <span class="stat-number">14</span>
+          <span class="stat-label">Algorithms</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">3</span>
+          <span class="stat-label">Categories</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">∞</span>
+          <span class="stat-label">Learning</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <button
+      *ngFor="let category of categories"
+      [class.active]="activeCategory === category.id"
+      (click)="setActiveCategory(category.id)"
+      class="nav-button">
+      {{ category.name }}
+    </button>
+  </nav>
+
+  <main class="main-content">
+    <div class="algorithm-selector" *ngIf="activeCategory">
+      <label for="algorithm-select">Choose Algorithm:</label>
+      <select id="algorithm-select" [(ngModel)]="selectedAlgorithm" (change)="onAlgorithmChange()">
+        <option *ngFor="let algo of getAlgorithmsForCategory()" [value]="algo.id">
+          {{ algo.name }}
+        </option>
+      </select>
+    </div>
+
+    <div class="visualizer-container">
+      <app-sorting-visualizer
+        *ngIf="activeCategory === 'sorting'"
+        [algorithm]="selectedAlgorithm">
+      </app-sorting-visualizer>
+
+      <app-graph-visualizer
+        *ngIf="activeCategory === 'graph'"
+        [algorithm]="selectedAlgorithm">
+      </app-graph-visualizer>
+
+      <app-tree-visualizer
+        *ngIf="activeCategory === 'tree'"
+        [algorithm]="selectedAlgorithm">
+      </app-tree-visualizer>
+    </div>
+
+    <app-code-display
+      *ngIf="selectedAlgorithm"
+      [algorithmId]="selectedAlgorithm">
+    </app-code-display>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>🚀 Algorithm Visualizer</h4>
+        <p>Learn algorithms through interactive visualizations</p>
+      </div>
+      <div class="footer-section">
+        <h4>Features</h4>
+        <ul>
+          <li>14+ Algorithm Implementations</li>
+          <li>Real-time Java Code Display</li>
+          <li>Interactive Animations</li>
+          <li>Mobile Responsive Design</li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Categories</h4>
+        <ul>
+          <li>🔢 Sorting Algorithms</li>
+          <li>🌐 Graph Algorithms</li>
+          <li>🌳 Tree Algorithms</li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Tech Stack</h4>
+        <ul>
+          <li>Angular 19</li>
+          <li>TypeScript</li>
+          <li>SCSS</li>
+          <li>RxJS</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Algorithm Visualizer. Built with ❤️ for learning algorithms.</p>
+    </div>
+  </footer>
+</div>
+
+<router-outlet />

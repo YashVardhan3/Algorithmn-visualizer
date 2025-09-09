@@ -1,0 +1,98 @@
+<div class="tree-visualizer">
+  <div class="controls">
+    <div class="control-group" *ngIf="algorithm === 'bst-search'">
+      <label for="search-value">Search Value:</label>
+      <input type="number" id="search-value" [(ngModel)]="searchValue" />
+    </div>
+
+    <div class="control-group" *ngIf="algorithm === 'bst-insert'">
+      <label for="insert-value">Insert Value:</label>
+      <input type="number" id="insert-value" [(ngModel)]="insertValue" />
+    </div>
+
+    <div class="control-group">
+      <label for="speed">Speed: {{ speed }}</label>
+      <input type="range" id="speed" [(ngModel)]="speed" min="1" max="10" />
+    </div>
+
+    <div class="control-buttons">
+      <button (click)="startVisualization()" [disabled]="isRunning && !isPaused" class="start-btn">
+        {{ isPaused ? 'Resume' : 'Start' }} {{ algorithm.toUpperCase() }}
+      </button>
+      <button (click)="pause()" [disabled]="!isRunning" class="pause-btn">
+        {{ isPaused ? 'Resume' : 'Pause' }}
+      </button>
+      <button (click)="reset()" class="reset-btn">Reset</button>
+    </div>
+  </div>
+
+  <div class="tree-container">
+    <svg viewBox="0 0 600 300" class="tree-svg">
+      <!-- Edges -->
+      <g class="edges">
+        <line
+          *ngFor="let edge of getEdges()"
+          [attr.x1]="edge.x1"
+          [attr.y1]="edge.y1"
+          [attr.x2]="edge.x2"
+          [attr.y2]="edge.y2"
+          class="edge"
+        />
+      </g>
+
+      <!-- Nodes -->
+      <g class="nodes">
+        <circle
+          *ngFor="let node of getAllNodes()"
+          [attr.cx]="node.x"
+          [attr.cy]="node.y"
+          r="20"
+          [class]="getNodeClass(node)"
+          class="node"
+        />
+        <text
+          *ngFor="let node of getAllNodes()"
+          [attr.x]="node.x"
+          [attr.y]="node.y + 5"
+          class="node-label"
+        >
+          {{ node.value }}
+        </text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="info-panel">
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-color default"></div>
+        <span>Unvisited</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color current"></div>
+        <span>Current</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color visited"></div>
+        <span>Visited</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color highlighted"></div>
+        <span>Found/Inserted</span>
+      </div>
+    </div>
+
+    <div class="traversal-order" *ngIf="traversalOrder.length > 0">
+      <h4>
+        <span *ngIf="algorithm.includes('order')">Traversal Order:</span>
+        <span *ngIf="algorithm === 'bst-search'">Search Path:</span>
+        <span *ngIf="algorithm === 'bst-insert'">Insert Path:</span>
+      </h4>
+      <div class="order-sequence">
+        <span *ngFor="let value of traversalOrder; let i = index" class="sequence-item">
+          {{ value }}<span *ngIf="i < traversalOrder.length - 1"> → </span>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

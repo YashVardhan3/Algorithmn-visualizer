@@ -1,0 +1,102 @@
+<div class="graph-visualizer">
+  <div class="controls">
+    <div class="control-group">
+      <label for="start-node">Start Node:</label>
+      <select id="start-node" [(ngModel)]="startNode">
+        <option *ngFor="let node of nodes" [value]="node.id">Node {{ node.id }}</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="speed">Speed: {{ speed }}</label>
+      <input type="range" id="speed" [(ngModel)]="speed" min="1" max="10" />
+    </div>
+
+    <div class="control-buttons">
+      <button (click)="startVisualization()" [disabled]="isRunning && !isPaused" class="start-btn">
+        {{ isPaused ? 'Resume' : 'Start' }} {{ algorithm.toUpperCase() }}
+      </button>
+      <button (click)="pause()" [disabled]="!isRunning" class="pause-btn">
+        {{ isPaused ? 'Resume' : 'Pause' }}
+      </button>
+      <button (click)="reset()" class="reset-btn">Reset</button>
+    </div>
+  </div>
+
+  <div class="graph-container">
+    <svg viewBox="0 0 600 350" class="graph-svg">
+      <!-- Edges -->
+      <g class="edges">
+        <line
+          *ngFor="let edge of edges"
+          [attr.x1]="nodes[edge.from].x"
+          [attr.y1]="nodes[edge.from].y"
+          [attr.x2]="nodes[edge.to].x"
+          [attr.y2]="nodes[edge.to].y"
+          class="edge"
+        />
+        <!-- Edge weights for Dijkstra -->
+        <g *ngIf="algorithm === 'dijkstra'">
+          <text
+            *ngFor="let edge of edges"
+            [attr.x]="(nodes[edge.from].x + nodes[edge.to].x) / 2"
+            [attr.y]="(nodes[edge.from].y + nodes[edge.to].y) / 2"
+            class="edge-weight"
+          >
+            {{ edge.weight }}
+          </text>
+        </g>
+      </g>
+
+      <!-- Nodes -->
+      <g class="nodes">
+        <circle
+          *ngFor="let node of nodes"
+          [attr.cx]="node.x"
+          [attr.cy]="node.y"
+          r="25"
+          [class]="getNodeClass(node)"
+          class="node"
+        />
+        <text
+          *ngFor="let node of nodes"
+          [attr.x]="node.x"
+          [attr.y]="node.y + 5"
+          class="node-label"
+        >
+          {{ getNodeLabel(node) }}
+        </text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="info-panel">
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-color default"></div>
+        <span>Unvisited</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color queue"></div>
+        <span>In Queue/Stack</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color current"></div>
+        <span>Current</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color visited"></div>
+        <span>Visited</span>
+      </div>
+    </div>
+
+    <div class="visited-order" *ngIf="visitedOrder.length > 0">
+      <h4>Visited Order:</h4>
+      <div class="order-sequence">
+        <span *ngFor="let nodeId of visitedOrder; let i = index" class="sequence-item">
+          {{ nodeId }}<span *ngIf="i < visitedOrder.length - 1"> → </span>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
